@@ -1,0 +1,171 @@
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/vivus/0.4.6/vivus.min.js"
+  integrity="sha512-oUUeA7VTcWBqUJD/VYCBB4VeIE0g1pg5aRMiSUOMGnNNeCLRS39OlkcyyeJ0hYx2h3zxmIWhyKiUXKkfZ5Wryg=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+></script>
+
+<style>
+  body {
+    display: grid;
+    place-items: center;
+  }
+
+  .animation-container {
+    position: relative;
+    width: 512px;
+    height: 768px;
+    border: 3px solid #21a0db;
+    overflow: hidden;
+  }
+
+  .zigzag-container,
+  .stroke-container,
+  .color-image,
+  .mask-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .stroke-container {
+    mix-blend-mode: multiply;
+  }
+
+  #zigzag-svg,
+  #stroke-svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #zigzag-svg {
+    background: #fff;
+    stroke: #000;
+    stroke-width: 60;
+    mix-blend-mode: screen;
+  }
+
+  #stroke-svg {
+    stroke: #21a0db;
+    stroke-width: 4;
+  }
+
+  .controls {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .btn {
+    background: #21a0db;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin: 0 5px;
+    border-radius: 4px;
+  }
+
+  .btn:hover {
+    background: #1a8bb8;
+  }
+
+  .status {
+    text-align: center;
+    margin: 10px 0;
+    font-size: 0.9rem;
+    color: #666;
+  }
+</style>
+
+<div class="animation-container">
+  <div class="zigzag-container">
+    <img class="color-image" src="assets/color.png" />
+    <div id="zigzag-svg"></div>
+  </div>
+  <div class="stroke-container">
+    <div id="stroke-svg"></div>
+    <img class="mask-image" src="assets/mask.png" />
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn" onclick="startAnimation()">開始</button>
+  <button class="btn" onclick="resetAnimation()">リセット</button>
+  <button class="btn" onclick="toggleLoop()">ループ: <span id="loopStatus">OFF</span></button>
+</div>
+
+<script>
+  // グローバル変数
+  let isLooping = false;
+  let isAnimating = false;
+
+  const zigzag = new Vivus("zigzag-svg", {
+    file: "assets/zigzag.svg",
+    type: "oneByOne",
+    duration: 250,
+    start: "manual",
+    animTimingFunction: Vivus.LINEAR,
+    pathTimingFunction: Vivus.LINEAR,
+    onReady: function() {
+      updateStatus('準備完了');
+    }
+  });
+
+  const stroke = new Vivus("stroke-svg", {
+    file: "assets/stroke.svg",
+    type: "oneByOne",
+    duration: 2000,
+    start: "manual",
+    animTimingFunction: Vivus.LINEAR,
+    pathTimingFunction: Vivus.EASE,
+  });
+
+  function startAnimation() {
+    if (isAnimating) return;
+    
+    isAnimating = true;
+    
+    // リセットしてから開始
+    stroke.setFrameProgress(0);
+    zigzag.setFrameProgress(0);
+
+    stroke.play(() => {
+      setTimeout(() => {
+        zigzag.play(() => {
+          isAnimating = false;
+          
+          if (isLooping) {
+            setTimeout(() => {
+              if (isLooping) startAnimation();
+            }, 2000);
+          }
+        });
+      }, 1000);
+    });
+  }
+
+  function resetAnimation() {
+    isAnimating = false;
+    
+    // アニメーションを停止してリセット
+    stroke.stop();
+    zigzag.stop();
+    stroke.setFrameProgress(0);
+    zigzag.setFrameProgress(0);
+  }
+
+  function toggleLoop() {
+    isLooping = !isLooping;
+    document.getElementById('loopStatus').textContent = isLooping ? 'ON' : 'OFF';
+    
+    if (isLooping && !isAnimating) {
+      startAnimation();
+    }
+  }
+</script>
