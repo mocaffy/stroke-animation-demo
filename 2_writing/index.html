@@ -1,0 +1,419 @@
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/vivus/0.4.6/vivus.min.js"
+  integrity="sha512-oUUeA7VTcWBqUJD/VYCBB4VeIE0g1pg5aRMiSUOMGnNNeCLRS39OlkcyyeJ0hYx2h3zxmIWhyKiUXKkfZ5Wryg=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+></script>
+
+<style>
+  body {
+    display: grid;
+    place-items: center;
+  }
+
+  .character-line {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .character-line.title-line {
+    justify-content: center;
+    margin-bottom: 60px;
+  }
+
+  .content-table {
+    display: table;
+    margin: 0 auto;
+    border-spacing: 0;
+  }
+
+  .content-row {
+    display: table-row;
+  }
+
+  .label-cell {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+    padding-right: 10px;
+  }
+
+  .colon-cell {
+    display: table-cell;
+    vertical-align: middle;
+    width: 60px;
+    text-align: center;
+  }
+
+  .content-cell {
+    display: table-cell;
+    vertical-align: middle;
+    padding-left: 10px;
+    height: 120px;
+  }
+
+  .character-container {
+    width: 60px;
+    height: 60px;
+    margin: 1px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    vertical-align: middle;
+  }
+
+  .character-container svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .character-container svg g {
+    stroke-width: 8 !important;
+    stroke: #333 !important;
+  }
+
+  /* 画数表示を非表示にする */
+  .character-container svg g[id*="StrokeNumbers"] {
+    display: none;
+  }
+
+  .controls {
+    text-align: center;
+    margin-top: 60px;
+  }
+
+  .btn {
+    background: #333;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin: 0 5px;
+  }
+
+  .btn:hover {
+    background: #555;
+  }
+
+  .footer {
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #666;
+    border-top: 1px solid #eee;
+    max-width: 800px;
+  }
+
+  .footer a {
+    color: #007acc;
+    text-decoration: none;
+  }
+
+  .footer a:hover {
+    text-decoration: underline;
+  }
+</style>
+<div class="intro-container">
+  <!-- 自己紹介 -->
+  <div class="character-line title-line">
+    <div class="character-container" id="char-自"></div>
+    <div class="character-container" id="char-己"></div>
+    <div class="character-container" id="char-紹"></div>
+    <div class="character-container" id="char-介"></div>
+  </div>
+
+  <!-- コンテンツ部分をテーブルレイアウトで整理 -->
+  <div class="content-table">
+    <!-- ニックネーム: マミー -->
+    <div class="content-row">
+      <div class="label-cell">
+        <div class="character-container" id="char-ニ"></div>
+        <div class="character-container" id="char-ッ"></div>
+        <div class="character-container" id="char-ク"></div>
+        <div class="character-container" id="char-ネ"></div>
+        <div class="character-container" id="char-ー1"></div>
+        <div class="character-container" id="char-ム"></div>
+      </div>
+      <div class="colon-cell">
+        <div class="character-container" id="char-：1"></div>
+      </div>
+      <div class="content-cell">
+        <div class="character-container" id="char-マ"></div>
+        <div class="character-container" id="char-ミ"></div>
+        <div class="character-container" id="char-ー2"></div>
+      </div>
+    </div>
+
+    <!-- 専門分野: ウェブフロントエンド開発 -->
+    <div class="content-row">
+      <div class="label-cell">
+        <div class="character-container" id="char-専"></div>
+        <div class="character-container" id="char-門"></div>
+        <div class="character-container" id="char-分"></div>
+        <div class="character-container" id="char-野"></div>
+      </div>
+      <div class="colon-cell">
+        <div class="character-container" id="char-：2"></div>
+      </div>
+      <div class="content-cell">
+        <div class="character-container" id="char-ウ"></div>
+        <div class="character-container" id="char-ェ"></div>
+        <div class="character-container" id="char-ブ"></div>
+        <div class="character-container" id="char-フ"></div>
+        <div class="character-container" id="char-ロ"></div>
+        <div class="character-container" id="char-ン"></div>
+        <div class="character-container" id="char-ト"></div>
+        <div class="character-container" id="char-エ"></div>
+        <div class="character-container" id="char-ン2"></div>
+        <div class="character-container" id="char-ド"></div>
+        <div class="character-container" id="char-開"></div>
+        <div class="character-container" id="char-発"></div>
+      </div>
+    </div>
+
+    <!-- 好きな食べ物: 鯖寿司 -->
+    <div class="content-row">
+      <div class="label-cell">
+        <div class="character-container" id="char-好"></div>
+        <div class="character-container" id="char-き"></div>
+        <div class="character-container" id="char-な"></div>
+        <div class="character-container" id="char-食"></div>
+        <div class="character-container" id="char-べ"></div>
+        <div class="character-container" id="char-物"></div>
+      </div>
+      <div class="colon-cell">
+        <div class="character-container" id="char-：3"></div>
+      </div>
+      <div class="content-cell">
+        <div class="character-container" id="char-鯖"></div>
+        <div class="character-container" id="char-寿"></div>
+        <div class="character-container" id="char-司"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" onclick="startAnimation()">開始</button>
+    <button class="btn" onclick="resetAnimation()">リセット</button>
+    <button class="btn" onclick="toggleLoop()">
+      ループ: <span id="loopStatus">OFF</span>
+    </button>
+  </div>
+</div>
+
+<div class="footer">
+  このデモには、漢字の筆順データとして
+  <a href="https://github.com/KanjiVG/kanjivg" target="_blank">KanjiVG</a>
+  を使用しています。<br />
+  KanjiVG は Ulrich Apel 氏によって作成され、<a
+    href="https://creativecommons.org/licenses/by-sa/3.0/"
+    target="_blank"
+    >Creative Commons Attribution-ShareAlike 3.0</a
+  >
+  の下で提供されています。
+</div>
+
+<script>
+  // グローバル変数
+  let vivusInstances = {};
+  let isLooping = false;
+  let isAnimating = false;
+
+  // 文字とファイルのマッピング
+  const characterMap = {
+    // 自己紹介
+    自: { file: "assets/081ea.svg", element: "char-自" },
+    己: { file: "assets/05df1.svg", element: "char-己" },
+    紹: { file: "assets/07d39.svg", element: "char-紹" },
+    介: { file: "assets/04ecb.svg", element: "char-介" },
+
+    // ニックネーム: マミー
+    ニ: { file: "assets/030cb.svg", element: "char-ニ" },
+    ッ: { file: "assets/030c3.svg", element: "char-ッ" },
+    ク: { file: "assets/030af.svg", element: "char-ク" },
+    ネ: { file: "assets/030cd.svg", element: "char-ネ" },
+    ー1: { file: "assets/030fc.svg", element: "char-ー1" },
+    ム: { file: "assets/030e0.svg", element: "char-ム" },
+    "：1": { file: "assets/0003a.svg", element: "char-：1" },
+    マ: { file: "assets/030de.svg", element: "char-マ" },
+    ミ: { file: "assets/030df.svg", element: "char-ミ" },
+    ー2: { file: "assets/030fc.svg", element: "char-ー2" },
+
+    // 専門分野: ウェブフロントエンド開発
+    専: { file: "assets/05c02.svg", element: "char-専" },
+    門: { file: "assets/09580.svg", element: "char-門" },
+    分: { file: "assets/05206.svg", element: "char-分" },
+    野: { file: "assets/091ce.svg", element: "char-野" },
+    "：2": { file: "assets/0003a.svg", element: "char-：2" },
+    ウ: { file: "assets/030a6.svg", element: "char-ウ" },
+    ェ: { file: "assets/030a7.svg", element: "char-ェ" },
+    ブ: { file: "assets/030d6.svg", element: "char-ブ" },
+    フ: { file: "assets/030d5.svg", element: "char-フ" },
+    ロ: { file: "assets/030ed.svg", element: "char-ロ" },
+    ン: { file: "assets/030f3.svg", element: "char-ン" },
+    ト: { file: "assets/030c8.svg", element: "char-ト" },
+    エ: { file: "assets/030a8.svg", element: "char-エ" },
+    ン2: { file: "assets/030f3.svg", element: "char-ン2" },
+    ド: { file: "assets/030c9.svg", element: "char-ド" },
+    開: { file: "assets/0958b.svg", element: "char-開" },
+    発: { file: "assets/0767a.svg", element: "char-発" },
+
+    // 好きな食べ物: 鯖寿司
+    好: { file: "assets/0597d.svg", element: "char-好" },
+    き: { file: "assets/0304d.svg", element: "char-き" },
+    な: { file: "assets/0306a.svg", element: "char-な" },
+    食: { file: "assets/098df.svg", element: "char-食" },
+    べ: { file: "assets/03079.svg", element: "char-べ" },
+    物: { file: "assets/07269.svg", element: "char-物" },
+    "：3": { file: "assets/0003a.svg", element: "char-：3" },
+    鯖: { file: "assets/09bd6.svg", element: "char-鯖" },
+    寿: { file: "assets/05bff.svg", element: "char-寿" },
+    司: { file: "assets/053f8.svg", element: "char-司" },
+  };
+
+  // アニメーション順序（行ごとに分割）
+  const animationLines = [
+    // 自己紹介
+    ["自", "己", "紹", "介"],
+    // ニックネーム: マミー
+    ["ニ", "ッ", "ク", "ネ", "ー1", "ム", "：1", "マ", "ミ", "ー2"],
+    // 専門分野: ウェブフロントエンド開発
+    [
+      "専",
+      "門",
+      "分",
+      "野",
+      "：2",
+      "ウ",
+      "ェ",
+      "ブ",
+      "フ",
+      "ロ",
+      "ン",
+      "ト",
+      "エ",
+      "ン2",
+      "ド",
+      "開",
+      "発",
+    ],
+    // 好きな食べ物: 鯖寿司
+    ["好", "き", "な", "食", "べ", "物", "：3", "鯖", "寿", "司"],
+  ];
+
+  let currentLineIndex = 0;
+  let currentCharInLineIndex = 0;
+
+  // 初期化
+  document.addEventListener("DOMContentLoaded", function () {
+    initializeVivusInstances();
+  });
+
+  function initializeVivusInstances() {
+    let loadedCount = 0;
+    const totalCount = Object.keys(characterMap).length;
+
+    Object.keys(characterMap).forEach((char) => {
+      const config = characterMap[char];
+
+      try {
+        vivusInstances[char] = new Vivus(config.element, {
+          file: config.file,
+          type: "oneByOne",
+          duration: 50,
+          start: "manual",
+          animTimingFunction: Vivus.LINEAR,
+          pathTimingFunction: Vivus.EASE,
+          onReady: function () {
+            loadedCount++;
+          },
+        });
+      } catch (error) {
+        console.error(`Error loading ${char}:`, error);
+        loadedCount++;
+      }
+    });
+  }
+
+  function startAnimation() {
+    if (isAnimating) return;
+
+    isAnimating = true;
+    currentLineIndex = 0;
+    currentCharInLineIndex = 0;
+
+    // すべてをリセット
+    resetAnimation();
+
+    // アニメーション開始
+    setTimeout(playNextCharacter, 500);
+  }
+
+  function playNextCharacter() {
+    if (currentLineIndex >= animationLines.length) {
+      // アニメーション完了
+      isAnimating = false;
+
+      if (isLooping) {
+        setTimeout(() => {
+          if (isLooping) startAnimation();
+        }, 2000);
+      }
+      return;
+    }
+
+    const currentLine = animationLines[currentLineIndex];
+
+    if (currentCharInLineIndex >= currentLine.length) {
+      // 現在の行が完了、次の行へ
+      currentLineIndex++;
+      currentCharInLineIndex = 0;
+      setTimeout(playNextCharacter, 800); // 行間の間隔
+      return;
+    }
+
+    const char = currentLine[currentCharInLineIndex];
+    const vivusInstance = vivusInstances[char];
+
+    if (vivusInstance) {
+      vivusInstance.play(() => {
+        currentCharInLineIndex++;
+        setTimeout(playNextCharacter, 0); // 文字間の間隔
+      });
+    } else {
+      currentCharInLineIndex++;
+      setTimeout(playNextCharacter, 50);
+    }
+  }
+
+  function resetAnimation() {
+    isAnimating = false;
+    currentLineIndex = 0;
+    currentCharInLineIndex = 0;
+
+    // すべてのVivusインスタンスをリセット
+    Object.keys(vivusInstances).forEach((char) => {
+      if (vivusInstances[char]) {
+        vivusInstances[char].stop();
+        vivusInstances[char].reset();
+      }
+    });
+  }
+
+  function toggleLoop() {
+    isLooping = !isLooping;
+    document.getElementById("loopStatus").textContent = isLooping
+      ? "ON"
+      : "OFF";
+
+    if (isLooping && !isAnimating) {
+      startAnimation();
+    }
+  }
+</script>
